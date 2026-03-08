@@ -1,0 +1,121 @@
+<!--pages/publish/publish.wxml-->
+<view class="page-publish">
+  <view class="publish-header">
+    <text class="publish-title">📝 发布新订单</text>
+    <text class="publish-subtitle">填写订单信息，发布后等待大神接单</text>
+  </view>
+
+  <view class="form-section">
+    <!-- 服务类型 -->
+    <view class="form-group">
+      <text class="form-label">服务类型</text>
+      <picker
+        mode="selector"
+        range="{{serviceTypes}}"
+        value="{{serviceTypeIndex}}"
+        bindchange="onServiceTypeChange"
+      >
+        <view class="picker-value">
+          {{serviceTypes[serviceTypeIndex]}}
+          <text class="picker-arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 游戏模式 -->
+    <view class="form-group">
+      <text class="form-label">游戏模式</text>
+      <picker
+        mode="selector"
+        range="{{modes}}"
+        value="{{gameModeIndex}}"
+        bindchange="onGameModeChange"
+      >
+        <view class="picker-value">
+          {{modes[gameModeIndex]}}
+          <text class="picker-arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 当前段位 -->
+    <view class="form-group">
+      <text class="form-label">当前段位</text>
+      <picker
+        mode="selector"
+        range="{{ranks}}"
+        value="{{currentRankIndex}}"
+        bindchange="onCurrentRankChange"
+      >
+        <view class="picker-value">
+          {{ranks[currentRankIndex]}}
+          <text class="picker-arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 目标段位 -->
+    <view class="form-group">
+      <text class="form-label">目标段位</text>
+      <picker
+        mode="selector"
+        range="{{ranks}}"
+        value="{{targetRankIndex}}"
+        bindchange="onTargetRankChange"
+      >
+        <view class="picker-value">
+          {{ranks[targetRankIndex]}}
+          <text class="picker-arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 订单金额 -->
+    <view class="form-group">
+      <text class="form-label">订单金额 (元)</text>
+      <input
+        class="form-input"
+        type="digit"
+        placeholder="请输入金额"
+        value="{{price}}"
+        bindinput="onPriceInput"
+      />
+    </view>
+
+    <!-- 联系方式 -->
+    <view class="form-group">
+      <text class="form-label">联系方式</text>
+      <input
+        class="form-input"
+        placeholder="微信号/QQ/游戏ID"
+        value="{{contactInfo}}"
+        bindinput="onContactInput"
+      />
+    </view>
+
+    <!-- 备注 -->
+    <view class="form-group">
+      <text class="form-label">备注说明</text>
+      <textarea
+        class="form-textarea"
+        placeholder="补充说明（如时间要求、特殊需求等）"
+        value="{{remark}}"
+        bindinput="onRemarkInput"
+        maxlength="200"
+      />
+    </view>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-area">
+    <button class="btn-primary submit-btn" bindtap="onSubmit">发布订单</button>
+  </view>
+
+  <!-- 提示 -->
+  <view class="tips-section">
+    <text class="tips-title">📌 温馨提示</text>
+    <text class="tips-item">1. 请如实填写段位信息，方便大神评估</text>
+    <text class="tips-item">2. 金额双方协商确定，平台不参与交易</text>
+    <text class="tips-item">3. 订单发布后可在"我的订单"中管理</text>
+  </view>
+</view>

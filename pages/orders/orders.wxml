@@ -1,0 +1,81 @@
+<!--pages/orders/orders.wxml-->
+<view class="page-orders">
+  <!-- 标签栏 -->
+  <view class="tabs-bar">
+    <scroll-view scroll-x class="tabs-scroll">
+      <view
+        class="tab-item {{activeTab === item.key ? 'active' : ''}}"
+        wx:for="{{tabs}}"
+        wx:key="key"
+        bindtap="onTabChange"
+        data-key="{{item.key}}"
+      >{{item.name}}</view>
+    </scroll-view>
+  </view>
+
+  <!-- 订单列表 -->
+  <view class="order-list container">
+    <block wx:if="{{filteredOrders.length > 0}}">
+      <view
+        class="order-card card"
+        wx:for="{{filteredOrders}}"
+        wx:key="id"
+      >
+        <!-- 订单头部 -->
+        <view class="order-header" bindtap="onTapOrder" data-id="{{item.id}}">
+          <view class="order-id-row">
+            <text class="order-id">订单号: {{item.id}}</text>
+            <text class="tag {{item.statusClass}}">{{item.statusText}}</text>
+          </view>
+        </view>
+
+        <!-- 订单内容 -->
+        <view class="order-body" bindtap="onTapOrder" data-id="{{item.id}}">
+          <view class="order-service-row">
+            <text class="order-service-icon">{{item.serviceIcon}}</text>
+            <view class="order-service-info">
+              <text class="order-service-name">{{item.serviceTypeName}}</text>
+              <text class="order-mode-text">{{item.gameMode}}</text>
+            </view>
+            <text class="order-price-text">¥{{item.price}}</text>
+          </view>
+
+          <view class="order-rank-row">
+            <text class="rank-from">{{item.currentRank}}</text>
+            <text class="rank-arrow">→</text>
+            <text class="rank-to">{{item.targetRank}}</text>
+          </view>
+        </view>
+
+        <!-- 订单底部 -->
+        <view class="order-footer">
+          <text class="order-create-time">{{item.createTime}}</text>
+          <view class="order-actions">
+            <view
+              wx:if="{{item.status === 'pending'}}"
+              class="action-btn cancel-btn"
+              catchtap="onCancelOrder"
+              data-id="{{item.id}}"
+            >取消</view>
+            <view
+              wx:if="{{item.status === 'accepted'}}"
+              class="action-btn complete-btn"
+              catchtap="onCompleteOrder"
+              data-id="{{item.id}}"
+            >确认完成</view>
+            <view
+              class="action-btn detail-btn"
+              catchtap="onTapOrder"
+              data-id="{{item.id}}"
+            >详情</view>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <view wx:else class="empty-state">
+      <text class="empty-icon">📭</text>
+      <text class="empty-text">暂无订单</text>
+    </view>
+  </view>
+</view>

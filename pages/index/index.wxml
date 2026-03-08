@@ -1,0 +1,69 @@
+<!--pages/index/index.wxml-->
+<view class="page-index">
+  <!-- 顶部横幅 -->
+  <view class="banner">
+    <view class="banner-bg">
+      <view class="banner-content">
+        <text class="banner-title">🎮 和平精英俱乐部</text>
+        <text class="banner-subtitle">接单 · 买单 · 一站式服务平台</text>
+        <view class="banner-btn" bindtap="onTapPublish">立即下单</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 服务分类 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">服务分类</text>
+    </view>
+    <view class="service-grid">
+      <view
+        class="service-item"
+        wx:for="{{serviceTypes}}"
+        wx:key="id"
+        bindtap="onTapService"
+        data-id="{{item.id}}"
+      >
+        <view class="service-icon">{{item.icon}}</view>
+        <text class="service-name">{{item.name}}</text>
+        <text class="service-desc">{{item.desc}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最新订单 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">最新订单</text>
+      <text class="section-more" bindtap="onTapViewAll">查看全部 ></text>
+    </view>
+
+    <block wx:if="{{recentOrders.length > 0}}">
+      <view
+        class="order-card card"
+        wx:for="{{recentOrders}}"
+        wx:key="id"
+        bindtap="onTapOrder"
+        data-id="{{item.id}}"
+      >
+        <view class="order-top">
+          <text class="order-type">{{item.serviceTypeName}}</text>
+          <text class="tag {{item.statusClass}}">{{item.statusText}}</text>
+        </view>
+        <view class="order-info">
+          <text class="order-mode">{{item.gameMode}}</text>
+          <text class="order-rank">{{item.currentRank}} → {{item.targetRank}}</text>
+        </view>
+        <view class="order-bottom">
+          <text class="order-price">¥{{item.price}}</text>
+          <text class="order-time">{{item.createTime}}</text>
+        </view>
+      </view>
+    </block>
+
+    <view wx:else class="empty-state">
+      <text class="empty-icon">📋</text>
+      <text class="empty-text">暂无订单，快去发布吧</text>
+    </view>
+  </view>
+</view>

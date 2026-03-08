@@ -1,0 +1,94 @@
+<!--pages/hall/hall.wxml-->
+<view class="page-hall">
+  <!-- 筛选栏 -->
+  <view class="filter-bar">
+    <scroll-view scroll-x class="filter-scroll">
+      <view
+        class="filter-item {{activeFilter === item.id ? 'active' : ''}}"
+        wx:for="{{serviceTypes}}"
+        wx:key="id"
+        bindtap="onFilterTap"
+        data-id="{{item.id}}"
+      >
+        <text>{{item.icon}} {{item.name}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 状态筛选 -->
+  <view class="status-bar">
+    <view
+      class="status-item {{statusFilter === 'pending' ? 'active' : ''}}"
+      bindtap="onStatusFilter"
+      data-status="pending"
+    >待接单</view>
+    <view
+      class="status-item {{statusFilter === 'accepted' ? 'active' : ''}}"
+      bindtap="onStatusFilter"
+      data-status="accepted"
+    >进行中</view>
+    <view
+      class="status-item {{statusFilter === 'completed' ? 'active' : ''}}"
+      bindtap="onStatusFilter"
+      data-status="completed"
+    >已完成</view>
+  </view>
+
+  <!-- 订单列表 -->
+  <view class="order-list container">
+    <block wx:if="{{filteredOrders.length > 0}}">
+      <view
+        class="hall-card card"
+        wx:for="{{filteredOrders}}"
+        wx:key="id"
+      >
+        <view class="hall-card-top" bindtap="onTapOrder" data-id="{{item.id}}">
+          <view class="hall-type-badge">{{item.serviceTypeName}}</view>
+          <text class="tag {{item.statusClass}}">{{item.statusText}}</text>
+        </view>
+
+        <view class="hall-card-body" bindtap="onTapOrder" data-id="{{item.id}}">
+          <view class="hall-info-row">
+            <text class="hall-label">游戏模式</text>
+            <text class="hall-value">{{item.gameMode}}</text>
+          </view>
+          <view class="hall-info-row">
+            <text class="hall-label">段位需求</text>
+            <text class="hall-value highlight">{{item.currentRank}} → {{item.targetRank}}</text>
+          </view>
+          <view class="hall-info-row" wx:if="{{item.remark}}">
+            <text class="hall-label">备注</text>
+            <text class="hall-value">{{item.remark}}</text>
+          </view>
+        </view>
+
+        <view class="hall-card-bottom">
+          <text class="hall-price">¥{{item.price}}</text>
+          <view class="hall-actions">
+            <view
+              wx:if="{{item.status === 'pending'}}"
+              class="btn-primary btn-sm"
+              catchtap="onAcceptOrder"
+              data-id="{{item.id}}"
+            >接单</view>
+            <view
+              wx:else
+              class="btn-secondary btn-sm"
+              catchtap="onTapOrder"
+              data-id="{{item.id}}"
+            >查看详情</view>
+          </view>
+        </view>
+
+        <view class="hall-card-time">
+          <text>{{item.createTime}}</text>
+        </view>
+      </view>
+    </block>
+
+    <view wx:else class="empty-state">
+      <text class="empty-icon">🔍</text>
+      <text class="empty-text">暂无相关订单</text>
+    </view>
+  </view>
+</view>
