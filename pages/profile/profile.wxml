@@ -1,0 +1,81 @@
+<!--pages/profile/profile.wxml-->
+<view class="page-profile">
+  <!-- 用户信息卡片 -->
+  <view class="profile-header">
+    <view class="avatar-area">
+      <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+        <image
+          class="avatar"
+          src="{{userInfo.avatarUrl || '/images/default-avatar.png'}}"
+          mode="aspectFill"
+        />
+      </button>
+    </view>
+    <view class="nickname-area">
+      <input
+        type="nickname"
+        class="nickname-input"
+        placeholder="点击设置昵称"
+        value="{{userInfo.nickName}}"
+        bindchange="onNickNameInput"
+      />
+    </view>
+    <view class="gameid-area">
+      <input
+        class="gameid-input"
+        placeholder="输入游戏ID"
+        value="{{userInfo.gameId}}"
+        bindblur="onGameIdInput"
+      />
+    </view>
+  </view>
+
+  <!-- 订单统计 -->
+  <view class="stats-section card">
+    <view class="stats-title">我的订单</view>
+    <view class="stats-grid">
+      <view class="stat-item" bindtap="onStatTap" data-status="all">
+        <text class="stat-num">{{orderStats.total}}</text>
+        <text class="stat-label">全部</text>
+      </view>
+      <view class="stat-item" bindtap="onStatTap" data-status="pending">
+        <text class="stat-num pending">{{orderStats.pending}}</text>
+        <text class="stat-label">待接单</text>
+      </view>
+      <view class="stat-item" bindtap="onStatTap" data-status="accepted">
+        <text class="stat-num accepted">{{orderStats.accepted}}</text>
+        <text class="stat-label">进行中</text>
+      </view>
+      <view class="stat-item" bindtap="onStatTap" data-status="completed">
+        <text class="stat-num completed">{{orderStats.completed}}</text>
+        <text class="stat-label">已完成</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <view class="menu-item" bindtap="onStatTap" data-status="all">
+      <text class="menu-icon">📋</text>
+      <text class="menu-text">我的订单</text>
+      <text class="menu-arrow">></text>
+    </view>
+    <view class="menu-item">
+      <button class="share-btn" open-type="share">
+        <text class="menu-icon">📤</text>
+        <text class="menu-text">分享给好友</text>
+        <text class="menu-arrow">></text>
+      </button>
+    </view>
+    <view class="menu-item" bindtap="onClearData">
+      <text class="menu-icon">🗑️</text>
+      <text class="menu-text">清除数据</text>
+      <text class="menu-arrow">></text>
+    </view>
+  </view>
+
+  <!-- 版本信息 -->
+  <view class="version-info">
+    <text>和平精英俱乐部 v1.0.0</text>
+  </view>
+</view>

@@ -1,0 +1,130 @@
+/* pages/hall/hall.wxss */
+
+.page-hall {
+  padding-bottom: 20rpx;
+}
+
+/* 筛选栏 */
+.filter-bar {
+  background: #fff;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #eee;
+}
+
+.filter-scroll {
+  white-space: nowrap;
+  padding: 0 24rpx;
+}
+
+.filter-item {
+  display: inline-block;
+  padding: 12rpx 28rpx;
+  margin-right: 16rpx;
+  border-radius: 32rpx;
+  font-size: 26rpx;
+  color: #666;
+  background: #f5f5f5;
+}
+
+.filter-item.active {
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+  color: #1a1a2e;
+  font-weight: bold;
+}
+
+/* 状态筛选 */
+.status-bar {
+  display: flex;
+  background: #fff;
+  padding: 16rpx 24rpx;
+  gap: 20rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.status-item {
+  padding: 8rpx 24rpx;
+  border-radius: 24rpx;
+  font-size: 24rpx;
+  color: #999;
+  background: #f5f5f5;
+}
+
+.status-item.active {
+  background: #1a1a2e;
+  color: #FFD700;
+}
+
+/* 大厅卡片 */
+.hall-card {
+  margin-bottom: 20rpx;
+}
+
+.hall-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.hall-type-badge {
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  color: #FFD700;
+  padding: 8rpx 24rpx;
+  border-radius: 24rpx;
+  font-size: 24rpx;
+  font-weight: bold;
+}
+
+.hall-card-body {
+  margin-bottom: 16rpx;
+}
+
+.hall-info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8rpx 0;
+}
+
+.hall-label {
+  color: #999;
+  font-size: 26rpx;
+}
+
+.hall-value {
+  color: #333;
+  font-size: 26rpx;
+}
+
+.hall-value.highlight {
+  color: #e6a800;
+  font-weight: bold;
+}
+
+.hall-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.hall-price {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #e94560;
+}
+
+.btn-sm {
+  padding: 12rpx 32rpx !important;
+  font-size: 26rpx !important;
+}
+
+.hall-card-time {
+  margin-top: 12rpx;
+  text-align: right;
+}
+
+.hall-card-time text {
+  font-size: 22rpx;
+  color: #ccc;
+}
