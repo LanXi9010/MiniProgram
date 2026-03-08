@@ -26,7 +26,7 @@ public class OrdersController : ControllerBase
     [HttpGet("{id:guid}")]
     public ActionResult<Order> GetOrder(Guid id)
     {
-        if (!_repository.TryGet(id, out var order))
+        if (!_repository.TryGet(id, out var order) || order is null)
         {
             return NotFound();
         }
@@ -57,14 +57,17 @@ public class OrdersController : ControllerBase
     [HttpPut("{id:guid}")]
     public ActionResult<Order> UpdateOrder(Guid id, UpdateOrderRequest request)
     {
-        if (!_repository.TryGet(id, out var existing))
+        if (!_repository.TryGet(id, out var existing) || existing is null)
         {
             return NotFound();
         }
 
         if (existing.Status != OrderStatus.Published)
         {
-            return Conflict(new { message = "Only published orders can be updated before being accepted." });
+            return Conflict(new
+            {
+                message = $"Cannot update order: current status is {existing.Status}, expected {OrderStatus.Published}."
+            });
         }
 
         var updated = existing with
@@ -83,14 +86,17 @@ public class OrdersController : ControllerBase
     [HttpPost("{id:guid}/accept")]
     public ActionResult<Order> AcceptOrder(Guid id, AcceptOrderRequest request)
     {
-        if (!_repository.TryGet(id, out var existing))
+        if (!_repository.TryGet(id, out var existing) || existing is null)
         {
             return NotFound();
         }
 
         if (existing.Status != OrderStatus.Published)
         {
-            return Conflict(new { message = "Only published orders can be accepted." });
+            return Conflict(new
+            {
+                message = $"Cannot accept order: current status is {existing.Status}, expected {OrderStatus.Published}."
+            });
         }
 
         var updated = existing with
@@ -107,19 +113,25 @@ public class OrdersController : ControllerBase
     [HttpPost("{id:guid}/pay")]
     public ActionResult<Order> PayOrder(Guid id, PayOrderRequest request)
     {
-        if (!_repository.TryGet(id, out var existing))
+        if (!_repository.TryGet(id, out var existing) || existing is null)
         {
             return NotFound();
         }
 
         if (existing.Status != OrderStatus.Accepted)
         {
-            return Conflict(new { message = "Only accepted orders can be paid." });
+            return Conflict(new
+            {
+                message = $"Cannot pay order: current status is {existing.Status}, expected {OrderStatus.Accepted}."
+            });
         }
 
         if (request.Amount != existing.Amount)
         {
-            return Conflict(new { message = "Payment amount must match the order amount." });
+            return Conflict(new
+            {
+                message = $"Payment amount {request.Amount} does not match order amount {existing.Amount}."
+            });
         }
 
         var payment = new PaymentInfo
@@ -144,14 +156,17 @@ public class OrdersController : ControllerBase
     [HttpPost("{id:guid}/complete")]
     public ActionResult<Order> CompleteOrder(Guid id, CompleteOrderRequest request)
     {
-        if (!_repository.TryGet(id, out var existing))
+        if (!_repository.TryGet(id, out var existing) || existing is null)
         {
             return NotFound();
         }
 
         if (existing.Status != OrderStatus.Paid)
         {
-            return Conflict(new { message = "Only paid orders can be completed." });
+            return Conflict(new
+            {
+                message = $"Cannot complete order: current status is {existing.Status}, expected {OrderStatus.Paid}."
+            });
         }
 
         var updated = existing with

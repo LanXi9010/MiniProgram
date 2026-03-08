@@ -18,3 +18,9 @@ dotnet run
 - `POST /api/orders/{id}/accept` 接单
 - `POST /api/orders/{id}/pay` 买单
 - `POST /api/orders/{id}/complete` 完成订单
+
+## 测试
+
+```bash
+dotnet test MiniProgram.Tests/MiniProgram.Tests.csproj
+```
