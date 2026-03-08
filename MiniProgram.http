@@ -1,0 +1,20 @@
+@MiniProgram_HostAddress = http://localhost:5087
+
+POST {{MiniProgram_HostAddress}}/api/orders
+Content-Type: application/json
+
+{
+  "title": "四排上分",
+  "serviceType": "代打",
+  "gameMode": "经典模式",
+  "amount": 99,
+  "createdBy": "小队长",
+  "notes": "晚上九点后开始"
+}
+
+###
+
+GET {{MiniProgram_HostAddress}}/api/orders
+Accept: application/json
+
+###
